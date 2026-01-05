@@ -1,0 +1,63 @@
+{
+  "name": "mongolt",
+  "version": "0.1.0",
+  "description": "MongoDB-compatible driver for SQLite/libsql - drop-in replacement with vector search",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && bun build ./src/index.ts --outdir ./dist --target node && tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dot-do/mongolt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dot-do/mongolt/issues"
+  },
+  "homepage": "https://github.com/dot-do/mongolt#readme",
+  "keywords": [
+    "mongodb",
+    "sqlite",
+    "libsql",
+    "turso",
+    "database",
+    "vector",
+    "document",
+    "nosql",
+    "driver",
+    "orm"
+  ],
+  "author": "db4.ai",
+  "license": "MIT",
+  "dependencies": {
+    "@libsql/client": "^0.14.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.0.3",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18",
+    "bun": ">=1.0"
+  }
+}
